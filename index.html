@@ -111,10 +111,13 @@ let file=null;
 const $=id=>document.getElementById(id);
 const chips=$('chips');
 ESC.forEach(e=>{const b=document.createElement('button');b.className='chip';b.textContent=e.n;b.onclick=()=>loadEsc(e);chips.appendChild(b)});
-async function loadEsc(e){
+let loading=Promise.resolve();
+function loadEsc(e){
   $('de').value=e.de;$('asunto').value=e.a;$('cuerpo').value=e.c;file=null;$('adj').value='';
-  if(e.f){const r=await fetch(M+e.f);const bl=await r.blob();file={nombre:e.f,mime:bl.type||'application/pdf',blob:bl};$('fileinfo').textContent='Adjunto: '+e.f}
-  else $('fileinfo').textContent='';
+  if(!e.f){$('fileinfo').textContent='';loading=Promise.resolve();return loading}
+  $('fileinfo').textContent='Cargando adjunto…';
+  loading=fetch(M+e.f).then(r=>r.blob()).then(bl=>{file={nombre:e.f,mime:'application/pdf',blob:bl};$('fileinfo').textContent='Adjunto: '+e.f}).catch(()=>{$('fileinfo').textContent='No se pudo cargar el adjunto de muestra'});
+  return loading;
 }
 $('adj').onchange=ev=>{const f=ev.target.files[0];if(!f){file=null;$('fileinfo').textContent='';return}file={nombre:f.name,mime:f.type,blob:f};$('fileinfo').textContent='Adjunto: '+f.name};
 const b64=bl=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ko;r.readAsDataURL(bl)});
@@ -124,9 +127,11 @@ const cls=e=>/Registrado|Respondida/.test(e)?'p-ok':/Revisar|Derivad|Duplic/.tes
 $('go').onclick=async()=>{
   const btn=$('go');btn.disabled=true;btn.innerHTML='<span class="spin"></span>Procesando…';
   try{
+    await loading;
     const body={de:$('de').value,asunto:$('asunto').value,cuerpo:$('cuerpo').value};
     if(file)body.adjunto={nombre:file.nombre,mime:file.mime,b64:await b64(file.blob)};
-    const r=await fetch(BASE+'baliarda-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const ac=new AbortController();const to=setTimeout(()=>ac.abort(),90000);
+    const r=await fetch(BASE+'baliarda-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});clearTimeout(to);
     if(!r.ok)throw new Error('HTTP '+r.status);
     render(await r.json());
   }catch(e){$('res').innerHTML='<h2>Resultado</h2><p><span class="pill p-bad">Error</span></p><p class="muted">No se pudo contactar al Gateway ('+esc(e.message)+'). Probá de nuevo en unos segundos.</p>'}
