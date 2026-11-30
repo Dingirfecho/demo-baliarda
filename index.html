@@ -102,9 +102,12 @@ const M='assets/muestras/';
 const ESC=[
  {n:'Consulta: estado de pago',de:'facturacion@drogueriadelplata.example',a:'Consulta estado de pago factura A-0003-00004521',c:'Buenas tardes, quería saber cuándo se va a pagar la factura A-0003-00004521. Gracias.'},
  {n:'Consulta sin datos (se deriva)',de:'facturacion@drogueriadelplata.example',a:'Consulta por factura A-0003-00009999',c:'Hola, ¿me confirman si recibieron la factura A-0003-00009999 y cuándo la van a pagar?'},
- {n:'Factura adjunta',de:'facturacion@drogueriadelplata.example',a:'Factura A-0003-00004700',c:'Adjuntamos la factura del mes.',f:'factura_drogueria_del_plata.pdf'},
- {n:'Orden de pago',de:'cobranzas@laboratoriosandinos.example',a:'Orden de pago OP-0007-00001120',c:'Les enviamos la orden de pago.',f:'orden_de_pago_laboratorios_andinos.pdf'},
- {n:'Certificado de retención (se deriva)',de:'admin@envasessur.example',a:'Certificado de retención Ganancias',c:'Adjuntamos el certificado.',f:'certificado_retencion_ganancias.pdf'},
+ {n:'Factura adjunta',de:'facturacion@drogueriadelplata.example',a:'Factura A-0003-00004800',c:'Adjuntamos la factura del mes.',f:'01_factura_nueva_drogueria_del_plata.pdf'},
+ {n:'Factura duplicada',de:'facturacion@drogueriadelplata.example',a:'Factura A-0003-00004521',c:'Reenviamos la factura.',f:'02_factura_duplicada_ya_registrada.pdf'},
+ {n:'Factura con CUIT inválido',de:'cobranzas@laboratoriosandinos.example',a:'Factura A-0002-00003500',c:'Adjuntamos factura.',f:'03_factura_cuit_invalido.pdf'},
+ {n:'Factura borrosa (revisar)',de:'admin@logisticafarma.example',a:'Factura A-0004-00001205',c:'Adjunto factura.',f:'06_factura_borrosa_baja_calidad.pdf'},
+ {n:'Orden de pago',de:'cobranzas@laboratoriosandinos.example',a:'Orden de pago OP-0007-00001120',c:'Les enviamos la orden de pago.',f:'04_orden_de_pago_laboratorios_andinos.pdf'},
+ {n:'Certificado de retención (se deriva)',de:'admin@envasessur.example',a:'Certificado de retención Ganancias',c:'Adjuntamos el certificado.',f:'05_certificado_retencion_ganancias.pdf'},
  {n:'Mail sin relación (revisar)',de:'info@proveedor-nuevo.example',a:'Presentación comercial',c:'Hola, les escribimos para presentarles nuestros servicios de limpieza industrial.'}
 ];
 let file=null;
