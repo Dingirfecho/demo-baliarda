@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateway de Proveedores · Baliarda · bci consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14205A;--electric:#2B59FC;--light:#9BB5FB;--ghost:#E8EEFF;--soft:#F5F7FF;--grad:linear-gradient(135deg,#4A5BF5 0%,#7B9BFA 50%,#BDD0FC 100%);--radius:16px;--shadow:0 4px 20px rgba(20,32,90,.08);--ok:#0E9F6E;--warn:#C27803;--bad:#C0392B}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',sans-serif;font-weight:300;color:var(--navy);background:radial-gradient(circle at top left,rgba(74,91,245,.15) 0%,transparent 50%),radial-gradient(circle at bottom right,rgba(107,138,248,.1) 0%,transparent 50%),#fff;min-height:100vh}
+header{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:14px 32px;gap:16px;flex-wrap:wrap}
+header img.logo{height:38px}header img.badge{height:30px}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 64px}
+h1{font-weight:700;font-size:36px;margin:8px 0 6px;color:var(--navy)}
+h1 span{color:var(--electric)}
+.lead{font-size:16px;max-width:760px;margin:0 0 24px}
+.tag{font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--electric)}
+.tabs{display:flex;gap:8px;margin:0 0 20px}
+.tab{font:600 14px Poppins;border:0;border-radius:999px;padding:10px 20px;background:var(--ghost);color:var(--navy);cursor:pointer}
+.tab.on{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;border:1px solid var(--ghost)}
+.card h2{font-weight:600;font-size:18px;color:var(--electric);margin:0 0 14px}
+label{display:block;font-weight:600;font-size:12px;margin:12px 0 4px}
+input,textarea{width:100%;font:400 14px Poppins;color:var(--navy);border:1px solid #cfd8f5;border-radius:12px;padding:10px 12px;background:var(--soft)}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{font:400 12px Poppins;border:1px solid var(--light);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip:hover{background:var(--ghost)}
+.btn{margin-top:18px;font:600 15px Poppins;border:0;border-radius:12px;padding:12px 24px;background:var(--navy);color:#fff;cursor:pointer}
+.btn:hover{background:var(--electric)}.btn:disabled{opacity:.6;cursor:wait}
+.file{font-size:12px;margin-top:6px}
+.pill{display:inline-block;font:600 12px Poppins;border-radius:999px;padding:4px 12px}
+.p-ok{background:#DDF5EA;color:var(--ok)}.p-warn{background:#FFF1D6;color:var(--warn)}.p-bad{background:#FBE3E0;color:var(--bad)}.p-info{background:var(--ghost);color:var(--electric)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14px;margin:12px 0}
+.kv b{font-weight:600}
+.mail{background:var(--soft);border-left:4px solid var(--electric);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;margin-top:10px}
+.muted{opacity:.7;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:10px 12px}
+td{padding:9px 12px;border-bottom:1px solid var(--ghost);vertical-align:top}
+tr:nth-child(even) td{background:var(--soft)}
+.scroll{overflow-x:auto;border-radius:12px}
+.pipeline{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;margin:0 0 20px}
+.pipeline span{background:var(--ghost);border-radius:999px;padding:5px 12px;font-weight:600}
+.pipeline i{opacity:.5;font-style:normal}
+footer{text-align:center;font-size:12px;padding:24px;opacity:.75}
+.hidden{display:none}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="assets/brand/FINAL_logo_dark_on_navy.png" alt="bci consulting">
+  <img class="badge" src="assets/brand/FINAL_badge_on_navy.png" alt="SAP Platinum Partner">
+</header>
+<div class="wrap">
+  <div class="tag">Demo · Laboratorios Baliarda</div>
+  <h1>Gateway de <span>proveedores</span></h1>
+  <p class="lead">Una sola casilla recibe todo lo que mandan los proveedores. El Gateway lo clasifica y lo lleva al circuito correcto: <b>facturas y órdenes de pago</b> o <b>consultas</b>. Si no está seguro, lo marca para revisión humana. Las consultas se responden solo con datos verificados; si no, se derivan a un analista con contexto.</p>
+  <div class="pipeline"><span>Mail entrante</span><i>→</i><span>Clasificación IA</span><i>→</i><span>Facturas y OP · Consultas · Revisar</span><i>→</i><span>Una fila por documento</span></div>
+
+  <div class="tabs">
+    <button class="tab on" data-t="sim">Simular un mail</button>
+    <button class="tab" data-t="band">Bandeja de documentos</button>
+  </div>
+
+  <section id="sim" class="grid">
+    <div class="card">
+      <h2>Mail del proveedor</h2>
+      <div class="chips" id="chips"></div>
+      <label for="de">De</label><input id="de" value="facturacion@drogueriadelplata.example">
+      <label for="asunto">Asunto</label><input id="asunto">
+      <label for="cuerpo">Mensaje</label><textarea id="cuerpo"></textarea>
+      <label for="adj">Adjunto (PDF o imagen, opcional)</label>
+      <input id="adj" type="file" accept="application/pdf,image/png,image/jpeg">
+      <div class="file" id="fileinfo"></div>
+      <button class="btn" id="go">Enviar al Gateway</button>
+    </div>
+    <div class="card" id="res">
+      <h2>Resultado</h2>
+      <p class="muted">Elegí un escenario o armá tu propio mail y enviálo. Los datos del demo son ficticios.</p>
+    </div>
+  </section>
+
+  <section id="band" class="card hidden">
+    <h2>Bandeja de documentos</h2>
+    <p class="muted">Una fila por documento, con puntaje de confianza, estado y tiempo de proceso. Esta planilla queda lista para la carga en SAP (la carga directa no forma parte del demo).</p>
+    <button class="btn" id="refresh" style="margin:0 0 14px">Actualizar</button>
+    <div class="scroll"><table><thead><tr><th>Recibido</th><th>De</th><th>Tipo</th><th>Proveedor</th><th>Comprobante</th><th>Importe</th><th>Confianza</th><th>Estado</th><th>Circuito</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</div>
+<footer>bci consulting · CO-CREAMOS TRANSFORMACIONES · Demo con datos ficticios · Respuestas simuladas (no se envían mails reales)</footer>
+
+<script>
+const BASE='https://fedeandino.app.n8n.cloud/webhook/';
+const M='assets/muestras/';
+const ESC=[
+ {n:'Consulta: estado de pago',de:'facturacion@drogueriadelplata.example',a:'Consulta estado de pago factura A-0003-00004521',c:'Buenas tardes, quería saber cuándo se va a pagar la factura A-0003-00004521. Gracias.'},
+ {n:'Consulta sin datos (se deriva)',de:'facturacion@drogueriadelplata.example',a:'Consulta por factura A-0003-00009999',c:'Hola, ¿me confirman si recibieron la factura A-0003-00009999 y cuándo la van a pagar?'},
+ {n:'Factura adjunta',de:'facturacion@drogueriadelplata.example',a:'Factura A-0003-00004700',c:'Adjuntamos la factura del mes.',f:'factura_drogueria_del_plata.pdf'},
+ {n:'Orden de pago',de:'cobranzas@laboratoriosandinos.example',a:'Orden de pago OP-0007-00001120',c:'Les enviamos la orden de pago.',f:'orden_de_pago_laboratorios_andinos.pdf'},
+ {n:'Certificado de retención (se deriva)',de:'admin@envasessur.example',a:'Certificado de retención Ganancias',c:'Adjuntamos el certificado.',f:'certificado_retencion_ganancias.pdf'},
+ {n:'Mail sin relación (revisar)',de:'info@proveedor-nuevo.example',a:'Presentación comercial',c:'Hola, les escribimos para presentarles nuestros servicios de limpieza industrial.'}
+];
+let file=null;
+const $=id=>document.getElementById(id);
+const chips=$('chips');
+ESC.forEach(e=>{const b=document.createElement('button');b.className='chip';b.textContent=e.n;b.onclick=()=>loadEsc(e);chips.appendChild(b)});
+async function loadEsc(e){
+  $('de').value=e.de;$('asunto').value=e.a;$('cuerpo').value=e.c;file=null;$('adj').value='';
+  if(e.f){const r=await fetch(M+e.f);const bl=await r.blob();file={nombre:e.f,mime:bl.type||'application/pdf',blob:bl};$('fileinfo').textContent='Adjunto: '+e.f}
+  else $('fileinfo').textContent='';
+}
+$('adj').onchange=ev=>{const f=ev.target.files[0];if(!f){file=null;$('fileinfo').textContent='';return}file={nombre:f.name,mime:f.type,blob:f};$('fileinfo').textContent='Adjunto: '+f.name};
+const b64=bl=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ko;r.readAsDataURL(bl)});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=(n,m)=>n?(m||'ARS')+' '+Number(n).toLocaleString('es-AR',{minimumFractionDigits:2}):'—';
+const cls=e=>/Registrado|Respondida/.test(e)?'p-ok':/Revisar|Derivad|Duplic/.test(e)?'p-warn':'p-info';
+$('go').onclick=async()=>{
+  const btn=$('go');btn.disabled=true;btn.innerHTML='<span class="spin"></span>Procesando…';
+  try{
+    const body={de:$('de').value,asunto:$('asunto').value,cuerpo:$('cuerpo').value};
+    if(file)body.adjunto={nombre:file.nombre,mime:file.mime,b64:await b64(file.blob)};
+    const r=await fetch(BASE+'baliarda-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    render(await r.json());
+  }catch(e){$('res').innerHTML='<h2>Resultado</h2><p><span class="pill p-bad">Error</span></p><p class="muted">No se pudo contactar al Gateway ('+esc(e.message)+'). Probá de nuevo en unos segundos.</p>'}
+  btn.disabled=false;btn.textContent='Enviar al Gateway';
+};
+function render(d){
+  const x=d.resultado||d;let h='<h2>Resultado</h2>';
+  h+='<span class="pill '+cls(x.estado)+'">'+esc(x.estado)+'</span> <span class="pill p-info">'+esc(x.categoria_nombre||'')+'</span>';
+  h+='<div class="kv"><b>Circuito</b><span>'+esc(x.circuito)+'</span><b>Confianza</b><span>'+Math.round((x.confianza||0)*100)+'%</span><b>Clasificación</b><span>'+esc(x.razon_clasificacion||'')+' ('+Math.round((x.conf_clasificacion||0)*100)+'%)</span>';
+  if(x.proveedor)h+='<b>Proveedor</b><span>'+esc(x.proveedor)+' · '+esc(x.cuit)+'</span>';
+  if(x.motivo)h+='<b>Motivo</b><span>'+esc(x.motivo)+'</span>';
+  h+='<b>Tiempo</b><span>'+((x.ms||0)/1000).toFixed(1)+' s</span></div>';
+  (x.documentos||[]).forEach(o=>{h+='<div class="mail"><b>'+esc(o.tipo)+' '+esc(o.comprobante||'')+'</b>\n'+esc(o.proveedor)+' · '+esc(o.cuit)+'\nImporte: '+money(o.importe,o.moneda)+' · Emisión: '+esc(o.fecha_emision||'—')+'\nEstado: '+esc(o.estado)+(o.motivos&&o.motivos.length?' — '+esc(o.motivos.join('; ')):'')+'</div>'});
+  if(x.respuesta)h+='<label>Respuesta al proveedor (simulada)</label><div class="mail">'+esc(x.respuesta)+'\n\n<span class="muted">Fuente: '+esc(x.fuente)+'</span></div>';
+  if(x.contexto_analista)h+='<label>Contexto para el analista</label><div class="mail">'+esc(x.contexto_analista)+'</div>';
+  $('res').innerHTML=h;
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(o=>o.classList.toggle('on',o===t));
+  $('sim').classList.toggle('hidden',t.dataset.t!=='sim');$('band').classList.toggle('hidden',t.dataset.t!=='band');
+  if(t.dataset.t==='band')bandeja();
+});
+async function bandeja(){
+  $('rows').innerHTML='<tr><td colspan="9" class="muted">Cargando…</td></tr>';
+  try{
+    const r=await fetch(BASE+'baliarda-bandeja');const d=await r.json();
+    const f=(d.filas||[]).filter(o=>!/el modelo no respondió/.test(o.motivo||'')).sort((a,b)=>String(b.recibido).localeCompare(String(a.recibido)));
+    $('rows').innerHTML=f.length?f.map(o=>'<tr><td>'+esc(new Date(o.recibido).toLocaleString('es-AR'))+'</td><td>'+esc(o.de)+'</td><td>'+esc(o.tipo_doc||o.categoria)+'</td><td>'+esc(o.proveedor)+'</td><td>'+esc(o.comprobante)+'</td><td>'+(o.importe?money(o.importe,o.moneda):'—')+'</td><td>'+Math.round((o.confianza||0)*100)+'%</td><td><span class="pill '+cls(o.estado)+'">'+esc(o.estado)+'</span></td><td>'+esc(o.circuito)+'</td></tr>').join(''):'<tr><td colspan="9" class="muted">Todavía no hay documentos.</td></tr>';
+  }catch(e){$('rows').innerHTML='<tr><td colspan="9" class="muted">No se pudo leer la bandeja.</td></tr>'}
+}
+$('refresh').onclick=bandeja;
+loadEsc(ESC[0]);
+</script>
+</body>
+</html>
